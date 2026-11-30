@@ -8,6 +8,8 @@
 // GET  /avaliacoes?pin= -> respostas + medias (equipe) - avaliacao e ANONIMA
 // POST /certificado  -> registra quem emitiu o certificado (chave c:<cpf>)
 // GET  /certificados?pin=[&csv=1] -> lista de emissoes (equipe)
+// POST /ficha       -> grava a ficha de associado (chave f:<quando>:<rand>) e avisa por e-mail
+// GET  /fichas?pin=[&csv=1|&html=1] -> fichas recebidas (equipe)
 const ORIGENS = ['https://www.acatmar.org', 'https://acatmar.org'];
 
 function cors(origin) {
@@ -51,7 +53,7 @@ async function apurar(env, enq) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     const origin = req.headers.get('Origin') || '';
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(origin) });
@@ -220,6 +222,119 @@ export default {
           regs.map(r => [r.nome, r.cpf, r.empresa || '', r.cnpj || '', r.quando].map(x => String(x).replace(/;/g, ',')).join(';')));
         return new Response('\ufeff' + linhas.join('\n'), { headers: { 'Content-Type': 'text/csv; charset=utf-8', ...cors(origin) } });
       }
+      return json({ total: regs.length, lista: regs }, origin);
+    }
+
+    // ---- ficha de associado: grava primeiro, avisa depois ----
+    if (url.pathname === '/ficha' && req.method === 'POST') {
+      const tipo = req.headers.get('Content-Type') || '';
+      let dados = {};
+      try {
+        if (tipo.includes('application/json')) {
+          dados = await req.json();
+        } else {
+          const fd = await req.formData();
+          for (const [k, v] of fd.entries()) if (typeof v === 'string') dados[k] = v;
+        }
+      } catch (e) { return json({ erro: 'corpo' }, origin, 400); }
+
+      const ajax = tipo.includes('application/json');
+      const destino = (() => {
+        const n = String(dados._next || '');
+        return /^https:\/\/(www\.)?acatmar\.org\//.test(n) ? n : 'https://www.acatmar.org/obrigado.html';
+      })();
+
+      // honeypot: finge que deu certo e nao grava
+      if (String(dados._honey || '').trim() !== '') {
+        return ajax ? json({ ok: true }, origin) : Response.redirect(destino, 303);
+      }
+
+      const campos = {};
+      for (const k of Object.keys(dados)) {
+        if (k.charAt(0) === '_') continue;
+        const v = String(dados[k] == null ? '' : dados[k]).slice(0, 2000);
+        if (v.trim() !== '') campos[k] = v;
+      }
+      if (Object.keys(campos).length === 0) return json({ erro: 'vazio' }, origin, 400);
+
+      const quando = new Date().toISOString();
+      const reg = {
+        quando,
+        campos,
+        origem: lim(req.headers.get('Referer') || '', 200),
+        cidade: (req.cf && req.cf.city) || '',
+        pais: (req.cf && req.cf.country) || ''
+      };
+      const chave = 'f:' + quando + ':' + Math.random().toString(36).slice(2, 8);
+      await env.FORUM_APP.put(chave, JSON.stringify(reg));
+
+      // aviso por e-mail: se falhar, a ficha ja esta guardada
+      const aviso = (async () => {
+        try {
+          await fetch('https://formsubmit.co/ajax/dbf5453c958f231720ec8976f1e606ec', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(Object.assign({
+              _subject: String(dados._subject || 'Novo cadastro de associado - site ACATMAR'),
+              _template: 'table',
+              _cc: String(dados._cc || '')
+            }, campos))
+          });
+        } catch (e) { /* o registro em KV e a fonte da verdade */ }
+      })();
+      if (ctx && ctx.waitUntil) ctx.waitUntil(aviso); else await aviso;
+
+      return ajax ? json({ ok: true, protocolo: chave }, origin) : Response.redirect(destino, 303);
+    }
+
+    if (url.pathname === '/fichas' && req.method === 'GET') {
+      if ((url.searchParams.get('pin') || '') !== (env.PAINEL_PIN || '')) return json({ erro: 'pin' }, origin, 401);
+      const nomes = [];
+      let cursor;
+      do {
+        const r = await env.FORUM_APP.list({ prefix: 'f:', limit: 1000, cursor });
+        for (const k of r.keys) nomes.push(k.name);
+        cursor = r.list_complete ? null : r.cursor;
+      } while (cursor);
+      nomes.sort().reverse();
+      const regs = [];
+      for (const n of nomes) { const v = await env.FORUM_APP.get(n, 'json'); if (v) regs.push(Object.assign({ chave: n }, v)); }
+
+      if (url.searchParams.get('csv')) {
+        const colunas = [];
+        for (const r of regs) for (const k of Object.keys(r.campos)) if (!colunas.includes(k)) colunas.push(k);
+        const esc = x => String(x == null ? '' : x).replace(/[;\r\n]+/g, ' ').trim();
+        const linhas = [['quando'].concat(colunas).join(';')].concat(
+          regs.map(r => [esc(r.quando)].concat(colunas.map(c => esc(r.campos[c]))).join(';')));
+        return new Response('\ufeff' + linhas.join('\n'), {
+          headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="fichas-acatmar.csv"', ...cors(origin) } });
+      }
+
+      if (url.searchParams.get('html')) {
+        const fmt = s => { try { return new Date(s).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }); } catch (e) { return s; } };
+        const esc = x => String(x == null ? '' : x).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+        const corpo = regs.map(r => {
+          const nome = r.campos['Razão Social / Nome'] || r.campos['Razao Social / Nome'] || r.campos['Company / Full name'] || '(sem nome)';
+          const itens = Object.keys(r.campos).map(k => '<div class="l"><b>' + esc(k) + '</b><span>' + esc(r.campos[k]) + '</span></div>').join('');
+          return '<details><summary><b>' + esc(nome) + '</b><i>' + esc(fmt(r.quando)) + '</i></summary>' + itens + '</details>';
+        }).join('');
+        const pin = encodeURIComponent(url.searchParams.get('pin') || '');
+        const pagina = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">' +
+          '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">' +
+          '<title>Fichas de associado - ACATMAR</title><style>' +
+          ':root{color-scheme:light}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f4f6f8;color:#0a2540}' +
+          'header{background:#0a2540;color:#fff;padding:18px 20px}header h1{margin:0;font-size:1.1rem;letter-spacing:.04em;text-transform:uppercase}' +
+          'header p{margin:.35rem 0 0;color:#9fd4e0;font-size:.9rem}main{padding:18px;max-width:900px;margin:0 auto}' +
+          'a.csv{display:inline-block;margin-bottom:14px;background:#12a5b8;color:#fff;text-decoration:none;padding:.55rem 1rem;border-radius:999px;font-size:.9rem}' +
+          'details{background:#fff;border:1px solid #e3e8ee;border-radius:12px;margin:0 0 10px;padding:.7rem 1rem}' +
+          'summary{cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:baseline}summary i{color:#5a6e7a;font-style:normal;font-size:.85rem;white-space:nowrap}' +
+          '.l{display:flex;gap:.8rem;padding:.35rem 0;border-top:1px solid #eef2f5;font-size:.93rem}.l b{flex:0 0 42%;color:#00727e;font-weight:600}' +
+          '</style></head><body><header><h1>Fichas de associado</h1><p>' + regs.length + ' recebidas</p></header>' +
+          '<main><a class="csv" href="/fichas?pin=' + pin + '&csv=1">Baixar planilha</a>' +
+          (regs.length ? corpo : '<p>Nenhuma ficha registrada ainda.</p>') + '</main></body></html>';
+        return new Response(pagina, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', ...cors(origin) } });
+      }
+
       return json({ total: regs.length, lista: regs }, origin);
     }
 

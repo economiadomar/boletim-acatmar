@@ -469,6 +469,7 @@
 
 
 
+
 <link rel="alternate" hreflang="pt-BR" href="https://www.acatmar.org/associe-se.html">
 <link rel="alternate" hreflang="en" href="https://www.acatmar.org/en/join.html">
 <link rel="alternate" hreflang="x-default" href="https://www.acatmar.org/associe-se.html">
@@ -509,8 +510,7 @@
 </div></header>
 
 <main>
-  <form id="form" action="https://formsubmit.co/dbf5453c958f231720ec8976f1e606ec" method="POST" enctype="multipart/form-data">
-    <input type="file" name="attachment" id="pdfFile" class="hp" tabindex="-1" aria-hidden="true">
+  <form id="form" action="https://acatmar-app.programamundomar.workers.dev/ficha" method="POST">
     <input type="hidden" name="_subject" value="Novo cadastro de associado — site ACATMAR">
     <input type="hidden" name="_template" value="table">
     <input type="hidden" name="_cc" value="micheleacatmar@gmail.com">
@@ -883,16 +883,27 @@ applyLang();
 
     btn.disabled=true; btn.textContent = EN?'Sending…':'Enviando…';
 
+    // 1) o declarante leva a ficha assinada em PDF
     try{
       var blob=gerarPDF(dados(),carimbo);
       var emp=((document.getElementById('razao')||{}).value||'ficha').replace(/[^\w\s-]/g,'').trim().replace(/\s+/g,'-').slice(0,40);
-      var arquivo=new File([blob],'ficha-acatmar-'+emp+'.pdf',{type:'application/pdf'});
-      var dt=new DataTransfer(); dt.items.add(arquivo);
-      document.getElementById('pdfFile').files=dt.files;
-    }catch(err){ /* sem PDF, envia mesmo assim */ }
+      var a=document.createElement('a');
+      a.href=URL.createObjectURL(blob); a.download='ficha-acatmar-'+emp+'.pdf';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
+    }catch(err){ /* sem PDF, segue o envio */ }
 
-    form.dataset.pronto='1';
-    form.submit();                                  // envio nativo: mostra a resposta do servico
+    // 2) a ficha vai para o registro da ACATMAR; o e-mail e so o aviso
+    var pacote={}; new FormData(form).forEach(function(v,k){ if(typeof v==='string') pacote[k]=v; });
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pacote)})
+      .then(function(r){ return r.ok?r.json():Promise.reject(r.status); })
+      .then(function(){ location.href=document.getElementById('_next').value; })
+      .catch(function(){
+        // se o fetch falhar (rede, bloqueio), envia pelo caminho nativo para a mesma rota
+        form.dataset.pronto='1';
+        try{ form.submit(); }
+        catch(e){ btn.disabled=false; btn.textContent='Enviar cadastro'; alert('Nao conseguimos enviar agora. Tente de novo ou mande a ficha para acatmarpresidencia@gmail.com.'); }
+      });
   });
 })();
 
