@@ -10,6 +10,7 @@
 // GET  /certificados?pin=[&csv=1] -> lista de emissoes (equipe)
 // POST /ficha       -> grava a ficha de associado (chave f:<quando>:<rand>) e avisa por e-mail
 // GET  /fichas?pin=[&csv=1|&html=1] -> fichas recebidas (equipe)
+// GET  /teste-aviso?pin= -> testa o caminho de e-mail (Brevo, com FormSubmit de reserva)
 const ORIGENS = ['https://www.acatmar.org', 'https://acatmar.org'];
 
 function cors(origin) {
@@ -50,6 +51,56 @@ async function apurar(env, enq) {
     cursor = r.list_complete ? null : r.cursor;
   } while (cursor);
   return { total, contagem };
+}
+
+// Aviso de nova ficha. Tenta o Brevo (e-mail proprio); se nao houver chave ou falhar, cai no FormSubmit.
+const PARA_PADRAO = 'acatmarpresidencia@gmail.com';
+
+function tabelaHtml(campos, quando) {
+  const esc = x => String(x == null ? '' : x).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const linhas = Object.keys(campos).map(k =>
+    '<tr><td style="padding:7px 12px;border-bottom:1px solid #eef2f5;color:#00727e;font-weight:600;width:38%;vertical-align:top">' +
+    esc(k) + '</td><td style="padding:7px 12px;border-bottom:1px solid #eef2f5;color:#0a2540">' + esc(campos[k]) + '</td></tr>').join('');
+  let data = quando;
+  try { data = new Date(quando).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }); } catch (e) {}
+  return '<div style="font-family:system-ui,Arial,sans-serif;max-width:640px">' +
+    '<div style="background:#0a2540;color:#fff;padding:16px 20px;border-radius:12px 12px 0 0">' +
+    '<b style="letter-spacing:.04em;text-transform:uppercase">Nova ficha de associado</b><br>' +
+    '<span style="color:#9fd4e0;font-size:13px">Recebida em ' + esc(data) + '</span></div>' +
+    '<table style="width:100%;border-collapse:collapse;background:#fff;font-size:14px">' + linhas + '</table>' +
+    '<p style="color:#5a6e7a;font-size:13px;padding:12px 4px">A ficha tambem fica guardada no painel da ACATMAR.</p></div>';
+}
+
+async function avisar(env, { assunto, campos, quando, cc }) {
+  if (env.BREVO_KEY) {
+    try {
+      const corpo = {
+        sender: { name: 'Site ACATMAR', email: env.BREVO_REMETENTE || PARA_PADRAO },
+        to: [{ email: env.AVISO_PARA || PARA_PADRAO }],
+        subject: assunto,
+        htmlContent: tabelaHtml(campos, quando),
+        replyTo: { email: campos['E-mail'] || campos['E-mail '] || (env.AVISO_PARA || PARA_PADRAO) }
+      };
+      if (cc) corpo.cc = [{ email: cc }];
+      const r = await fetch('https://api.brevo.com/v3/smtp/email', {
+        method: 'POST',
+        headers: { 'api-key': env.BREVO_KEY, 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(corpo)
+      });
+      if (r.ok) return { via: 'brevo' };
+      return { via: 'brevo', erro: r.status, detalhe: (await r.text()).slice(0, 300) };
+    } catch (e) {
+      // cai para o FormSubmit
+    }
+  }
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/dbf5453c958f231720ec8976f1e606ec', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(Object.assign({ _subject: assunto, _template: 'table', _cc: cc || '' }, campos))
+    });
+    return { via: 'formsubmit', ok: r.ok };
+  } catch (e) { return { via: 'nenhum', erro: String(e).slice(0, 120) }; }
 }
 
 export default {
@@ -269,22 +320,24 @@ export default {
       await env.FORUM_APP.put(chave, JSON.stringify(reg));
 
       // aviso por e-mail: se falhar, a ficha ja esta guardada
-      const aviso = (async () => {
-        try {
-          await fetch('https://formsubmit.co/ajax/dbf5453c958f231720ec8976f1e606ec', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify(Object.assign({
-              _subject: String(dados._subject || 'Novo cadastro de associado - site ACATMAR'),
-              _template: 'table',
-              _cc: String(dados._cc || '')
-            }, campos))
-          });
-        } catch (e) { /* o registro em KV e a fonte da verdade */ }
-      })();
+      const aviso = avisar(env, {
+        assunto: String(dados._subject || 'Nova ficha de associado - site ACATMAR'),
+        campos, quando, cc: String(dados._cc || '')
+      });
       if (ctx && ctx.waitUntil) ctx.waitUntil(aviso); else await aviso;
 
       return ajax ? json({ ok: true, protocolo: chave }, origin) : Response.redirect(destino, 303);
+    }
+
+    if (url.pathname === '/teste-aviso' && req.method === 'GET') {
+      if ((url.searchParams.get('pin') || '') !== (env.PAINEL_PIN || '')) return json({ erro: 'pin' }, origin, 401);
+      const r = await avisar(env, {
+        assunto: 'Teste de aviso - site ACATMAR',
+        campos: { 'Razão Social / Nome': 'Teste de aviso', 'Observações': 'Mensagem de teste do caminho de e-mail. Pode apagar.' },
+        quando: new Date().toISOString(),
+        cc: url.searchParams.get('cc') || ''
+      });
+      return json({ chave_brevo: !!env.BREVO_KEY, resultado: r }, origin);
     }
 
     if (url.pathname === '/fichas' && req.method === 'GET') {
