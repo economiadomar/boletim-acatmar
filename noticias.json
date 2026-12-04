@@ -9,8 +9,8 @@
       "data": "2026-12-01",
       "imagem": "media/noticias/alesc-comissao-turismo-mesa.jpg",
       "credito": "Divulgação",
-      "legenda": "A reunião da Comissão de Turismo da Alesc, com participação presencial e por videoconferência de deputados, durante a apresentação da Governança Estadual da Economia Azul.",
-      "legenda_en": "The Tourism Committee meeting at Santa Catarina's Legislative Assembly, with members attending in person and by video, during the State Blue Economy Governance presentation.",
+      "legenda": "O deputado Carlos Humberto (PL), presidente da Comissão de Turismo, conduz a reunião ao lado de Leandro \"Mané\" Ferrari, à esquerda, com deputados acompanhando também por videoconferência.",
+      "legenda_en": "Representative Carlos Humberto (PL), chair of the Tourism Committee, leads the meeting beside Leandro \"Mané\" Ferrari, on the left, with other members joining by video.",
       "resumo": "Presidente da Governança Estadual da Economia Azul, Mané Ferrari apresentou à Comissão de Turismo da Alesc propostas para fortalecer o setor, ampliar a infraestrutura náutica e aproximar a cadeia produtiva do Parlamento. Entre os temas, uma rota catarinense de cruzeiros marítimos e os impactos da reforma tributária sobre a indústria náutica.",
       "resumo_en": "President of the State Blue Economy Governance, Mané Ferrari presented to the Tourism Committee of Santa Catarina's Legislative Assembly proposals to strengthen the sector, expand nautical infrastructure and bring the production chain closer to Parliament. Topics included a state cruise route and the impact of tax reform on the boatbuilding industry.",
       "corpo": [
@@ -70,18 +70,18 @@
       "galeria": [
         {
           "src": "media/noticias/alesc-comissao-turismo-apresentacao.jpg",
-          "legenda": "A apresentação levou à Comissão os números da economia do mar catarinense, em material construído pela ACATMAR em parceria com o Sebrae/SC.",
-          "legenda_en": "The presentation brought the Committee the figures of Santa Catarina's sea economy, in material produced by ACATMAR together with Sebrae/SC."
+          "legenda": "Leandro \"Mané\" Ferrari apresenta ao deputado Carlos Humberto os números da economia do mar catarinense, em material construído pela ACATMAR em parceria com o Sebrae/SC.",
+          "legenda_en": "Leandro \"Mané\" Ferrari presents Santa Catarina's sea economy figures to representative Carlos Humberto, in material produced by ACATMAR together with Sebrae/SC."
         },
         {
           "src": "media/noticias/alesc-comissao-turismo-fala.jpg",
-          "legenda": "Os 240 mil trabalhadores formais e os mais de 23 mil estabelecimentos do setor foram o ponto de partida do debate com os parlamentares.",
-          "legenda_en": "The sector's 240,000 formal workers and more than 23,000 establishments were the starting point of the debate with lawmakers."
+          "legenda": "O presidente da Governança Estadual da Economia Azul e da ACATMAR, Leandro \"Mané\" Ferrari, durante a apresentação na Comissão de Turismo da Alesc.",
+          "legenda_en": "The president of the State Blue Economy Governance and of ACATMAR, Leandro \"Mané\" Ferrari, during the presentation to the Tourism Committee."
         },
         {
           "src": "media/noticias/alesc-comissao-turismo-debate.jpg",
-          "legenda": "Entre os temas, a criação de uma rota catarinense de cruzeiros marítimos e os impactos da reforma tributária sobre a indústria náutica.",
-          "legenda_en": "Topics included the creation of a Santa Catarina cruise route and the impact of tax reform on the boatbuilding industry."
+          "legenda": "Entre os temas levados aos parlamentares, a criação de uma rota catarinense de cruzeiros marítimos e os impactos da reforma tributária sobre a indústria náutica.",
+          "legenda_en": "Topics taken to the lawmakers included the creation of a Santa Catarina cruise route and the impact of tax reform on the boatbuilding industry."
         }
       ]
     },
