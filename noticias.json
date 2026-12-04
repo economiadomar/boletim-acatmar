@@ -7,10 +7,10 @@
       "categoria": "Representação",
       "categoria_en": "Representation",
       "data": "2026-12-01",
-      "imagem": "media/noticias/gov-economia-azul-encontro-grupo.jpg",
-      "credito": "Divulgação ACATMAR",
-      "legenda": "Representantes da Governança Estadual da Economia Azul, que reúne poder público, setor produtivo e instituições ligadas às atividades do mar em Santa Catarina.",
-      "legenda_en": "Representatives of the State Blue Economy Governance, which brings together government, the productive sector and institutions linked to sea activities in Santa Catarina.",
+      "imagem": "media/noticias/alesc-comissao-turismo-mesa.jpg",
+      "credito": "Divulgação",
+      "legenda": "A reunião da Comissão de Turismo da Alesc, com participação presencial e por videoconferência de deputados, durante a apresentação da Governança Estadual da Economia Azul.",
+      "legenda_en": "The Tourism Committee meeting at Santa Catarina's Legislative Assembly, with members attending in person and by video, during the State Blue Economy Governance presentation.",
       "resumo": "Presidente da Governança Estadual da Economia Azul, Mané Ferrari apresentou à Comissão de Turismo da Alesc propostas para fortalecer o setor, ampliar a infraestrutura náutica e aproximar a cadeia produtiva do Parlamento. Entre os temas, uma rota catarinense de cruzeiros marítimos e os impactos da reforma tributária sobre a indústria náutica.",
       "resumo_en": "President of the State Blue Economy Governance, Mané Ferrari presented to the Tourism Committee of Santa Catarina's Legislative Assembly proposals to strengthen the sector, expand nautical infrastructure and bring the production chain closer to Parliament. Topics included a state cruise route and the impact of tax reform on the boatbuilding industry.",
       "corpo": [
@@ -66,6 +66,23 @@
         "As a follow-up to the presentation, representative Carlos Humberto invited the Governance's representatives to take part in the next Tourism Committee meeting, scheduled for 8 December at 1 pm, when the president of CLIA Brasil, Marco Ferraz, is expected to address the 2026/2027 cruise season.",
         "During Tuesday's meeting, the Committee reinforced its willingness to act as a link between Parliament, the Executive and the representatives of the blue economy. For Ferrari, getting closer to the legislature is one more step in building a development agenda that goes beyond the individual interests of each segment and places the sea economy at the center of discussions about Santa Catarina's future.",
         "\"The idea, in fact, is that we bring these bodies together with no egos at the table, and that we really work for Santa Catarina,\" Ferrari concluded, reinforcing the collective nature of the State Blue Economy Governance, whose 2026-2028 term has institutional integration and the strengthening of the different sea-related production chains as its priority."
+      ],
+      "galeria": [
+        {
+          "src": "media/noticias/alesc-comissao-turismo-apresentacao.jpg",
+          "legenda": "A apresentação levou à Comissão os números da economia do mar catarinense, em material construído pela ACATMAR em parceria com o Sebrae/SC.",
+          "legenda_en": "The presentation brought the Committee the figures of Santa Catarina's sea economy, in material produced by ACATMAR together with Sebrae/SC."
+        },
+        {
+          "src": "media/noticias/alesc-comissao-turismo-fala.jpg",
+          "legenda": "Os 240 mil trabalhadores formais e os mais de 23 mil estabelecimentos do setor foram o ponto de partida do debate com os parlamentares.",
+          "legenda_en": "The sector's 240,000 formal workers and more than 23,000 establishments were the starting point of the debate with lawmakers."
+        },
+        {
+          "src": "media/noticias/alesc-comissao-turismo-debate.jpg",
+          "legenda": "Entre os temas, a criação de uma rota catarinense de cruzeiros marítimos e os impactos da reforma tributária sobre a indústria náutica.",
+          "legenda_en": "Topics included the creation of a Santa Catarina cruise route and the impact of tax reform on the boatbuilding industry."
+        }
       ]
     },
     {
