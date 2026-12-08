@@ -80,6 +80,7 @@ def artigo_html(n, en):
             for s in g:
                 if isinstance(s, dict):
                     src=s.get('src'); cap=(s.get('legenda_en') if en else s.get('legenda')) or ''
+                    if s.get('credito'): cap=(cap+' ' if cap else '')+('Photo: ' if en else 'Foto: ')+s['credito']
                 else:
                     src=s; cap=''
                 fig=f'<figure><img loading="lazy" src="/{src}" alt="{html.escape(titulo)}">'
@@ -93,6 +94,7 @@ def artigo_html(n, en):
             for s in g:
                 if isinstance(s, dict):
                     src=s.get('src'); cap=(s.get('legenda_en') if en else s.get('legenda')) or ''
+                    if s.get('credito'): cap=(cap+' ' if cap else '')+('Photo: ' if en else 'Foto: ')+s['credito']
                 else:
                     src=s; cap=''
                 sl=f'<figure class="cslide"><img loading="lazy" src="/{src}" alt="{html.escape(titulo)}">'
