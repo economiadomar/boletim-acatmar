@@ -60,31 +60,47 @@ def monta(foto, olho, titulo, sub, credito, destino, fmt, foco=0.5):
 
     d.rectangle([0, yfoto, W, yfoto + int(H*0.0067)], fill=TEAL)   # regua teal
 
-    y = yfoto + int(H * 0.055)
-    f_olho = fonte(BARLOW, int(W * 0.0275))
-    d.text((m, y), olho.upper(), font=f_olho, fill=OLHO_C)
-    y += int(W * 0.047)
+    # bloco de texto: olho + titulo + subtitulo, sempre acima do rodape
+    ytop = yfoto + int(H * 0.055)
+    alt  = int(W * 0.072)
+    ylg  = H - int(W * 0.062) - alt
+    limite = ylg - int(W * 0.045)
 
-    # titulo: diminui a fonte ate caber em no maximo 4 linhas
-    for tam in range(int(W * 0.062), int(W * 0.036), -2):
+    f_olho = fonte(BARLOW, int(W * 0.0275))
+    h_olho = int(W * 0.047)
+    gap    = int(W * 0.030)
+
+    escolha = None
+    for tam in range(int(W * 0.062), int(W * 0.034), -2):
         f_tit = fonte(OSWALD, tam)
         ls = quebra(d, titulo.upper(), f_tit, W - 2*m)
-        if len(ls) <= 4: break
+        if len(ls) > 4: continue
+        h_tit = len(ls) * int(tam * 1.16)
+        for tsub in range(int(W * 0.0305), int(W * 0.0225), -1):
+            f_sub = fonte(BARLOW, tsub)
+            ls_sub = quebra(d, sub, f_sub, W - 2*m)
+            h_sub  = len(ls_sub) * int(tsub * 1.26)
+            if ytop + h_olho + h_tit + gap + h_sub <= limite:
+                escolha = (f_tit, ls, tam, f_sub, ls_sub, tsub); break
+        if escolha: break
+    if not escolha:
+        escolha = (f_tit, ls, tam, f_sub, ls_sub, tsub)
+    f_tit, ls, tam, f_sub, ls_sub, tsub = escolha
+
+    y = ytop
+    d.text((m, y), olho.upper(), font=f_olho, fill=OLHO_C)
+    y += h_olho
     for ln in ls:
         d.text((m, y), ln, font=f_tit, fill=BRANCO)
         y += int(tam * 1.16)
-
-    y += int(W * 0.030)
-    f_sub = fonte(BARLOW, int(W * 0.0305))
-    for ln in quebra(d, sub, f_sub, W - 2*m)[:4]:
+    y += gap
+    for ln in ls_sub:
         d.text((m, y), ln, font=f_sub, fill=SUAVE)
-        y += int(W * 0.0385)
+        y += int(tsub * 1.26)
 
     # rodape: logo + site
     lg = Image.open(LOGO).convert('RGBA')
-    alt = int(W * 0.072)
     lg = lg.resize((int(lg.width * alt / lg.height), alt), Image.LANCZOS)
-    ylg = H - int(W * 0.062) - alt
     card.paste(lg, (m, ylg), lg)
     f_site = fonte(BARLOW, int(W * 0.0235))
     txt = 'WWW.ACATMAR.ORG'
