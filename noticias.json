@@ -1,6 +1,59 @@
 {
   "noticias": [
     {
+      "id": "bandeira-azul-praia-daniela-hasteamento-2026",
+      "titulo": "Praia da Daniela hasteia a primeira Bandeira Azul e Florianópolis chega a seis destinos certificados",
+      "titulo_en": "Daniela beach raises its first Blue Flag and Florianópolis reaches six certified destinations",
+      "categoria": "Sustentabilidade",
+      "categoria_en": "Sustainability",
+      "data": "2026-12-11",
+      "imagem": "media/noticias/bandeira-azul-daniela-acatmar.jpg",
+      "imagem_inteira": true,
+      "credito": "Divulgação ACATMAR",
+      "legenda": "A diretora da ACATMAR, Michele Castilho, representou a associação no hasteamento, ao lado da coordenadora técnica do Programa Bandeira Azul, Isabela Kerber, do secretário de Turismo, Tecnologia e Desenvolvimento Econômico de Florianópolis, Juliano Richter Pires, e do subsecretário de Turismo, Renê Meneses.",
+      "legenda_en": "ACATMAR director Michele Castilho represented the association at the flag raising, alongside the Blue Flag Programme technical coordinator, Isabela Kerber, the city secretary for Tourism, Technology and Economic Development, Juliano Richter Pires, and the deputy tourism secretary, Renê Meneses.",
+      "resumo": "A Praia da Daniela, no Norte da Ilha, hasteou nesta quinta-feira (11) a sua primeira Bandeira Azul. Com a nova certificação, Florianópolis soma seis destinos reconhecidos, entre praias e marinas, e Santa Catarina mantém a liderança nacional, com 38. A ACATMAR acompanhou a cerimônia representada pela diretora Michele Castilho.",
+      "resumo_en": "Daniela beach, on the north of the island, raised its first Blue Flag on Thursday (11). With the new certification, Florianópolis now has six recognized destinations, between beaches and marinas, and Santa Catarina keeps the national lead with 38. ACATMAR attended the ceremony represented by its director Michele Castilho.",
+      "corpo": [
+        "A Praia da Daniela, no Norte da Ilha, hasteou nesta quinta-feira (11) a bandeira que passa a tremular na areia durante toda a temporada. É a primeira vez que a praia integra o Programa Bandeira Azul, certificação internacional que avalia qualidade da água, gestão de resíduos, segurança, acessibilidade e educação ambiental. A ACATMAR acompanhou a cerimônia representada pela diretora Michele Castilho.",
+        "Na temporada 2026/2027, Florianópolis conquistou três novas praias certificadas: Daniela, Açores e Moçambique. Somadas à Lagoa do Peri e às duas marinas já reconhecidas, o Iate Clube de Santa Catarina Veleiros da Ilha e a Marina da Conceição, a capital chega a seis destinos com a Bandeira Azul.",
+        "<b>Santa Catarina lidera o país</b>",
+        "O estado mantém a primeira colocação nacional, com 38 destinos certificados, sendo 33 praias e cinco marinas. No Brasil, foram 75 destinos aprovados pelo Júri Internacional da Foundation for Environmental Education (FEE), 63 praias e 12 marinas, um crescimento de 25% em relação à temporada anterior. A temporada marca os 20 anos do programa no país, coordenado pelo Instituto Ambientes em Rede (IAR) desde 2006.",
+        "\"A confirmação das 75 candidaturas pelo Júri Internacional mostra a evolução do programa no Brasil e o compromisso dos destinos em incorporar critérios de sustentabilidade, segurança e qualidade ambiental à gestão\", afirmou a coordenadora nacional do Programa Bandeira Azul no Brasil, Leana Bernardi, quando os resultados foram anunciados.",
+        "<b>Por que isso interessa ao setor náutico</b>",
+        "A Bandeira Azul não certifica apenas praias. Marinas e clubes náuticos também disputam o selo, com exigências próprias de gestão ambiental, atendimento de emergência, controle de efluentes e destinação de resíduos. Das cinco marinas catarinenses na rede, duas estão em Florianópolis, e o Veleiros da Ilha, que sediou a cerimônia nacional de entrega em novembro, completou dez anos de certificação em 2025.",
+        "Para a cadeia produtiva náutica, a conta é direta. Água de qualidade, praia organizada e orla segura sustentam o turismo náutico, a navegação de lazer, a pesca e a maricultura, atividades que dependem do mesmo ambiente. Certificações como essa dão ao destino um critério objetivo para mostrar ao visitante, dentro e fora do país, que aquela estrutura é gerida com padrão internacional.",
+        "<b>Como a certificação é avaliada</b>",
+        "As candidaturas passam primeiro pelo Júri Nacional, formado por representantes de órgãos públicos e instituições ligadas a meio ambiente, turismo, gestão costeira, segurança e setor náutico. As recomendadas seguem para o Júri Internacional da FEE, que decidiu em setembro, em Copenhague. Durante a temporada, os destinos ainda recebem visitas de inspeção e monitoramento, e a bandeira pode ser arriada se os critérios deixarem de ser cumpridos."
+      ],
+      "corpo_en": [
+        "Daniela beach, on the north of the island, raised on Thursday (11) the flag that will now fly over the sand throughout the season. It is the first time the beach joins the Blue Flag Programme, the international certification that assesses water quality, waste management, safety, accessibility and environmental education. ACATMAR attended the ceremony represented by its director Michele Castilho.",
+        "For the 2026/2027 season, Florianópolis won three newly certified beaches: Daniela, Açores and Moçambique. Together with Lagoa do Peri and the two marinas already recognized, Iate Clube de Santa Catarina Veleiros da Ilha and Marina da Conceição, the city reaches six Blue Flag destinations.",
+        "<b>Santa Catarina leads the country</b>",
+        "The state keeps first place nationally, with 38 certified destinations, 33 beaches and five marinas. Across Brazil, 75 destinations were approved by the International Jury of the Foundation for Environmental Education (FEE), 63 beaches and 12 marinas, a 25% increase on the previous season. The season also marks 20 years of the programme in the country, coordinated by Instituto Ambientes em Rede (IAR) since 2006.",
+        "\"The confirmation of the 75 applications by the International Jury shows how the programme has evolved in Brazil and the commitment of destinations to building sustainability, safety and environmental quality into their management,\" said the national coordinator of the Blue Flag Programme in Brazil, Leana Bernardi, when the results were announced.",
+        "<b>Why this matters to the nautical sector</b>",
+        "Blue Flag does not certify beaches alone. Marinas and yacht clubs also compete for the label, under their own requirements for environmental management, emergency response, effluent control and waste disposal. Of the five marinas from Santa Catarina in the network, two are in Florianópolis, and Veleiros da Ilha, which hosted the national award ceremony in November, completed ten years of certification in 2025.",
+        "For the nautical production chain the equation is direct. Clean water, an organized beach and a safe shoreline sustain nautical tourism, leisure boating, fishing and mariculture, activities that depend on the same environment. Certifications like this give a destination an objective way to show visitors, at home and abroad, that the structure is managed to an international standard.",
+        "<b>How the certification is assessed</b>",
+        "Applications first go through the National Jury, made up of representatives of public bodies and institutions linked to the environment, tourism, coastal management, safety and the nautical sector. Those recommended move on to the FEE International Jury, which decided in September in Copenhagen. During the season, destinations also receive inspection and monitoring visits, and the flag can be lowered if the criteria stop being met."
+      ],
+      "galeria": [
+        {
+          "src": "media/noticias/bandeira-azul-daniela-hasteamento.jpg",
+          "legenda": "A bandeira sobe no mastro instalado na entrada da praia, diante de moradores, autoridades e convidados.",
+          "legenda_en": "The flag goes up the mast at the beach entrance, before residents, officials and guests.",
+          "credito": "Divulgação ACATMAR"
+        },
+        {
+          "src": "media/noticias/bandeira-azul-daniela-placa.jpg",
+          "legenda": "Michele Castilho e Isabela Kerber junto à placa do programa, que informa o mapa da praia, os horários dos guarda-vidas e o código de bandeiras de segurança.",
+          "legenda_en": "Michele Castilho and Isabela Kerber by the programme board, which shows the beach map, lifeguard hours and the safety flag code.",
+          "credito": "Divulgação ACATMAR"
+        }
+      ]
+    },
+    {
       "id": "ccmsc-reinauguracao-forte-santa-barbara-2026",
       "titulo": "No Forte de Santa Bárbara, a Marinha reabre o maior acervo histórico de Santa Catarina",
       "titulo_en": "At Santa Bárbara Fort, the Navy reopens Santa Catarina’s largest historical collection",
